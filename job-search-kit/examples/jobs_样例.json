@@ -1,0 +1,43 @@
+{
+ "date": "2026-01-15",
+ "recommended": [
+  {
+   "id": "example-tech-ai-pm-store-agent-sh",
+   "company": "示例科技（虚构）",
+   "role": "AI 产品经理（门店运营智能体）",
+   "city": "上海",
+   "link": "https://example.com/jobs/123",
+   "mirror": "",
+   "posted": "2026-01-14 更新；来源：官方招聘页",
+   "variant": "PM 版（中文）",
+   "scores": "5/4/3/5",
+   "score": 17,
+   "culture": "未查到",
+   "lang": "中文",
+   "jd": "负责门店运营智能体产品，定义评测指标，推动人机协同流程落地。",
+   "why": "门店场景 + 评测与人机协同，与排班助手项目同构。",
+   "matches": [
+    "JD「定义评测指标」 ↔ 简历「建立真实排班回归用例集，每次升级前回放，错误按原因分类沉淀为规则。」",
+    "JD「人机协同流程」 ↔ 简历「冲突交店长确认」",
+    "JD「门店运营经验」 ↔ 简历「搭建门店销售周报自动化脚本，覆盖 40 家门店」"
+   ],
+   "gaps": ["3 年以上 AI 产品经理年限"],
+   "skill_note": "回归测试 → Human-in-the-loop → Agentic Workflow → 规则引擎；数据行不变。",
+   "draft": "2026-01-15_示例科技_AI产品经理-门店运营智能体.md",
+   "resume": "（定制稿全文，见 examples/定制稿_样例_通过.md）"
+  }
+ ],
+ "watch": [
+  {
+   "id": "sample-co-senior-ai-pm-bj",
+   "company": "样例集团（虚构）",
+   "role": "资深 AI 产品经理",
+   "city": "北京",
+   "link": "https://example.com/jobs/456",
+   "scores": "4/3/3/1",
+   "score": 11,
+   "note": "要求 8 年以上，年限硬伤，入观察。",
+   "posted": "2026-01-12"
+  }
+ ]
+}

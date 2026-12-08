@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "每日岗位存档 jobs.json",
+  "type": "object",
+  "required": ["date", "recommended", "watch"],
+  "properties": {
+    "date": {"type": "string", "description": "YYYY-MM-DD"},
+    "recommended": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "company", "role", "city", "link", "scores", "score", "variant", "draft"],
+        "properties": {
+          "id": {"type": "string", "description": "小写英文短横线 slug，全库不重复"},
+          "company": {"type": "string"},
+          "role": {"type": "string"},
+          "city": {"type": "string"},
+          "link": {"type": "string"},
+          "mirror": {"type": "string", "description": "镜像或同岗链接，没有写空串"},
+          "posted": {"type": "string", "description": "发布 / 更新日期与来源渠道"},
+          "variant": {"type": "string"},
+          "scores": {"type": "string", "description": "方向/行业/公司/可投，如 5/3/3/5"},
+          "score": {"type": "integer"},
+          "culture": {"type": "string"},
+          "lang": {"type": "string", "enum": ["中文", "英文"]},
+          "jd": {"type": "string"},
+          "why": {"type": "string"},
+          "matches": {"type": "array", "items": {"type": "string"}, "minItems": 3, "maxItems": 3},
+          "gaps": {"type": "array", "items": {"type": "string"}},
+          "skill_note": {"type": "string"},
+          "draft": {"type": "string", "description": "定制稿文件名"},
+          "resume": {"type": "string", "description": "定制稿正文全文"}
+        }
+      }
+    },
+    "watch": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "company", "role", "city", "link", "scores", "score"],
+        "properties": {
+          "id": {"type": "string"},
+          "company": {"type": "string"},
+          "role": {"type": "string"},
+          "city": {"type": "string"},
+          "link": {"type": "string"},
+          "scores": {"type": "string"},
+          "score": {"type": "integer"},
+          "note": {"type": "string"},
+          "posted": {"type": "string"}
+        }
+      }
+    }
+  }
+}
