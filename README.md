@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://summerhanyu.github.io/Career-Coach/"><b>打开日历主页</b></a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
-  <a href="prompts/一键搭建.md">一键搭建提示词</a>
+  <a href="https://summerhanyu.github.io/Career-Coach/#setup">我也要一本</a>
   &nbsp;&nbsp;·&nbsp;&nbsp;
   <a href="#start">三步开始</a>
 </p>
@@ -55,11 +55,13 @@ Career Coach 不是要安装的程序，是一套放进 Claude 项目（Project�
 
 <h3 align="center"><a name="start"></a>三步开始</h3>
 
-1. 在 [claude.ai](https://claude.ai) 新建一个项目，比如叫 Career。
-2. 在项目里开一个新对话，粘贴 [`prompts/一键搭建.md`](prompts/一键搭建.md) 分隔线以下的正文。
-3. 回答它的问题、发你的简历。它会填好五份文档、建好每天早上的定时任务，再试跑一次。
+1. 打开 [日历主页](https://summerhanyu.github.io/Career-Coach/#setup)，在「我也要一本」里填几句想找的工作：岗位、城市、薪资底线、不想要的。都可以空着。
+2. 点「复制提示词」。
+3. 在 [claude.ai](https://claude.ai) 新建一个项目（Project），在项目里开一个新对话：粘贴，再把简历拖进对话框（PDF、Word、截图都行），发送。
 
-如果 Claude 打不开 GitHub，点本页右上角 **Code → Download ZIP**，把解压出的文件拖进对话，再粘贴同一段提示词。
+Claude 会先看你的简历，告诉你最强的两点和最该改的地方；再一次问你一个问题，把每天早上的推荐建好，马上试跑一次。以后想改方向、加城市、不要某类岗位，直接在项目里说一句就行。
+
+> 想分享给朋友，发这个链接就好：https://summerhanyu.github.io/Career-Coach/#setup
 
 <details>
 <summary><b>想自己一步步搭</b></summary>
