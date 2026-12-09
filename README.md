@@ -1,25 +1,59 @@
 <p align="center">
-  <a href="https://summerhanyu.github.io/Career-Coach/"><img src="assets/calendar.jpg" alt="Career Coach 求职日历：每天一页，写着当天推荐的岗位、宜与忌和一句安慰的话。" width="100%"></a>
-</p>
-
-<h3 align="center">每天早上，撕一页。</h3>
-
-<p align="center">
-今天推荐了哪些岗位、为什么、差在哪，都写在这一页上。<br>
-投不投、投哪家，你说了算。
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.png">
+    <img src="assets/header-light.png" alt="career coach。每天早上，撕一页。放进 Claude 项目里的求职工作流：找岗位、打分、微调简历，投不投你说了算。" width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <a href="https://summerhanyu.github.io/Career-Coach/">打开日历主页</a>&nbsp;&nbsp;·&nbsp;&nbsp;<a href="prompts/一键搭建.md">一键搭建提示词</a>
+  <a href="https://summerhanyu.github.io/Career-Coach/"><b>打开日历主页</b></a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="prompts/一键搭建.md">一键搭建提示词</a>
+  &nbsp;&nbsp;·&nbsp;&nbsp;
+  <a href="#start">三步开始</a>
+</p>
+
+<br>
+
+<p align="center">
+  <a href="https://summerhanyu.github.io/Career-Coach/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.jpg">
+    <img src="assets/hero-light.jpg" alt="日历主页：中间是一本撕页日历，写着当天推荐的岗位、宜与忌和一句安慰的话；左边是一幅秒表插画，右边是今天的求职冷知识。" width="100%">
+  </picture>
+  </a>
+</p>
+
+<p align="center">
+  今天推荐了哪些岗位、为什么、差在哪，都写在这一页上。<br>
+  投不投、投哪家，你说了算。
 </p>
 
 <br>
 
 Career Coach 不是要安装的程序，是一套放进 Claude 项目（Project）里的规则书、提示词和模板。每天早上，一个定时任务替你找岗位、打分、按岗位微调简历稿、记在本子上，再往手机推一条摘要。
 
-主页上那本日历是示意：公司和数据都是虚构的。日历旁边每天换一条带插画的冷知识：平常是求职相关的数据，二十四节气当天换成节气小知识和北京的白昼长短，每条都写了出处；圣诞、春节和节气当天，日历上还有限定的印章和宜忌。
+主页上那本日历是示意，公司和数据都是虚构的；点一下纸，就撕掉一页，看前一天。
 
-### 三步开始
+<br>
+
+<h3 align="center">日历旁边，每天一条冷知识</h3>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/facts-dark.png">
+    <img src="assets/facts-light.png" alt="三张冷知识卡片：招聘方第一眼看一份简历平均 7.4 秒；2027 届高校毕业生预计 1299 万人，一粒蒲公英种子是一万人；大雪这天北京的白昼 9 小时 28 分。" width="100%">
+  </picture>
+</p>
+
+<p align="center"><sub>
+  平常是求职相关的数据，二十四节气当天换成节气小知识和北京的白昼长短，每条都写了出处。<br>
+  插画都是页面自己画的，不加载外部图片；圣诞、春节和节气当天，日历上还有限定的印章和宜忌。
+</sub></p>
+
+<br>
+
+<h3 align="center"><a name="start"></a>三步开始</h3>
 
 1. 在 [claude.ai](https://claude.ai) 新建一个项目，比如叫 Career。
 2. 在项目里开一个新对话，粘贴 [`prompts/一键搭建.md`](prompts/一键搭建.md) 分隔线以下的正文。
