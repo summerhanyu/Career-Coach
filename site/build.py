@@ -1,0 +1,18 @@
+# 生成 index.html：把 site/src.html 里用到的字缩成子集，内嵌两款字体（霞鹜文楷 LXGW WenKai、Poppins Light，均为 SIL OFL 1.1）。
+# 用法：在仓库根目录运行 python3 site/build.py；需要 pip install fonttools brotli，并把两个字体文件放到下面写的路径（或改路径）。
+# 字体下载：LXGW WenKai https://github.com/lxgw/LxgwWenKai/releases ；Poppins https://github.com/google/fonts/tree/main/ofl/poppins 。字体文件不进仓库。
+import base64, io, re, sys
+from fontTools import subset
+from fontTools.ttLib import TTFont
+src = open(sys.argv[1] if len(sys.argv)>1 else 'site/src.html', encoding='utf-8').read()
+chars = set(src) | set("0123456789")
+def sub(path, text):
+    f = TTFont(path)
+    opt = subset.Options(); opt.flavor = 'woff2'; opt.layout_features = ['*']; opt.name_IDs = ['*']; opt.notdef_outline = True
+    s = subset.Subsetter(opt); s.populate(text=text); s.subset(f)
+    b = io.BytesIO(); f.flavor = 'woff2'; f.save(b); return b.getvalue()
+wk = sub('site/fonts/LXGWWenKai-Regular.ttf', ''.join(sorted(c for c in chars if ord(c) > 32)))
+pop = sub('site/fonts/Poppins-Light.ttf', ''.join(chr(c) for c in range(32,127)) + '–·')
+out = src.replace('__WK__', base64.b64encode(wk).decode()).replace('__POP__', base64.b64encode(pop).decode())
+open('index.html', 'w', encoding='utf-8').write(out)
+print('wk', len(wk)//1024, 'KB; pop', len(pop)//1024, 'KB; page', len(out.encode())//1024, 'KB')
