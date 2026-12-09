@@ -5,6 +5,7 @@ import base64, io, re, sys
 from fontTools import subset
 from fontTools.ttLib import TTFont
 src = open(sys.argv[1] if len(sys.argv)>1 else 'site/src.html', encoding='utf-8').read()
+src = src.replace('/*__PRINTIFY__*/', open('site/printify.js', encoding='utf-8').read().strip())  # 照片转线刻版画的脚本
 chars = set(src) | set("0123456789")
 def sub(path, text):
     f = TTFont(path)

@@ -95,7 +95,7 @@ Career Coach 不是要安装的程序，是一套放进 Claude 项目（Project�
 | `templates/` | 岗位库、投递记录、定制简历稿、每日 jobs.json 的格式 |
 | `examples/` | 用虚构人物「林晓」填好的样例 |
 | `tools/check_draft.py` | 本地校验：定制稿相对底版有没有多出任何事实 |
-| `index.html`、`site/` | 日历主页；`site/src.html` 是源文件，`site/build.py` 把字体子集嵌进去 |
+| `index.html`、`site/` | 日历主页；`site/src.html` 是源文件，`site/printify.js` 把当天的照片重印成线刻版画，`site/build.py` 把它和字体子集一起嵌进去 |
 
 本地校验脚本需要 Python 3.9+，无第三方依赖：
 
@@ -108,4 +108,4 @@ python3 tools/check_draft.py examples/简历底版_样例.md examples/定制稿_
 
 <br>
 
-<sub>[MIT](LICENSE)，随便改，随便用。主页字体：霞鹜文楷（LXGW WenKai）与 Poppins，均为 SIL Open Font License 1.1。天气数据：[Open-Meteo](https://open-meteo.com/)（CC BY 4.0）。</sub>
+<sub>[MIT](LICENSE)，随便改，随便用。主页字体：霞鹜文楷（LXGW WenKai）与 Poppins，均为 SIL Open Font License 1.1。背景照片来自 [Unsplash](https://unsplash.com/)（Unsplash License），在浏览器里重绘，作者署名在页面上。天气数据：[Open-Meteo](https://open-meteo.com/)（CC BY 4.0）。</sub>
