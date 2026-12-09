@@ -75,7 +75,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <button data-sec="what">这是什么</button>
     <button data-sec="how">怎么运行</button>
     <button data-sec="setup">开始用</button>
-    <button data-sec="bounds">边界</button>
+    <button data-sec="bounds">分工</button>
     <button data-sec="fest">节日限定</button>
     <a href="https://github.com/summerhanyu/Career-Coach">GitHub</a>
   </nav>
@@ -186,6 +186,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .form label{display:grid;grid-template-columns:84px minmax(0,1fr);align-items:center;gap:10px;font-size:14px;color:#7a756b}
 .form input{font:15px/1.4 WK,serif;color:#2c2a26;background:rgba(255,255,255,.6);border:1px solid rgba(44,42,38,.25);border-radius:10px;padding:9px 12px;min-width:0}
 .form input:focus{outline:none;border-color:#2c2a26;background:#fff}
+.duo{display:grid;grid-template-columns:1fr;gap:10px;margin:6px 0 14px}
+.duo>div{background:rgba(255,255,255,.55);border:1px solid #ece4d2;border-radius:14px;padding:14px 16px}
+.duo>div.you{border-color:var(--red)}
+.duo h3{font-weight:400;font-size:19px;margin:0 0 8px}
+.duo .you h3{color:var(--red)}
+.duo ul{margin:0;padding-left:1.1em}
+.duo li{font-size:15px;line-height:1.6;margin:3px 0}
 .zero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .zero div{background:rgba(255,255,255,.55);border:1px solid #ece4d2;border-radius:14px;padding:14px 16px}
 .zero b{display:block;font-family:Pop,sans-serif;font-weight:300;font-size:40px;line-height:1.1;color:var(--red)}
@@ -198,7 +205,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   <aside class="sheet" role="dialog" aria-label="Career Coach 说明">
     <div class="sheet-top">
       <div class="tabs wk" id="tabs">
-        <button data-sec="what">这是什么</button><button data-sec="how">怎么运行</button><button data-sec="setup">开始用</button><button data-sec="bounds">边界</button><button data-sec="fest">节日</button><button data-sec="faq">其他工具</button>
+        <button data-sec="what">这是什么</button><button data-sec="how">怎么运行</button><button data-sec="setup">开始用</button><button data-sec="bounds">分工</button><button data-sec="fest">节日</button><button data-sec="faq">其他工具</button>
       </div>
       <button class="x" data-close aria-label="关闭">×</button>
     </div>
@@ -220,7 +227,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
         <li><i>4</i><div><b>微调简历</b>　只换定位行、调技能顺序、写匹配说明，不加任何事实。</div></li>
         <li><i>5</i><div><b>记下来</b>　岗位库、日报、每日存档，可选的投递清单页。</div></li>
         <li><i>6</i><div><b>推送</b>　手机收到 3–8 行：推荐了谁、为什么、链接在哪。</div></li>
-        <li class="me"><i>7</i><div><b>你来决定</b>　自己登录、自己上传、自己提交，在清单上点「已投」。</div></li>
+        <li class="me"><i>7</i><div><b>你来决定</b>　挑岗位、选简历、自己投递，在清单上点「已投」。</div></li>
       </ol>
     </section>
 
@@ -247,14 +254,20 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     </section>
 
     <section id="bounds">
-      <h2 class="wk">边界</h2>
-      <div class="zero">
-        <div><b>0</b><span>次登录、注册、输密码</span></div>
-        <div><b>0</b><span>份代你提交的申请</span></div>
-        <div><b>0</b><span>条新增到简历的事实</span></div>
-        <div><b>100%</b><span>投递决定由你做</span></div>
+      <h2 class="wk">分工</h2>
+      <div class="duo">
+        <div><h3 class="wk">Claude 替你做</h3><ul>
+          <li>每天早上定时出发，搜近 7 天的新岗位</li>
+          <li>去重、打分，挑出值得投的</li>
+          <li>按每个岗位微调简历稿，写清匹配在哪、差在哪</li>
+          <li>记进岗位库，往手机推一条摘要</li>
+          <li>你说一句「别推外包」，它就改规则</li></ul></div>
+        <div class="you"><h3 class="wk">你来决定</h3><ul>
+          <li>投不投、投哪家</li>
+          <li>用哪一版简历</li>
+          <li>什么时候点「提交」</li></ul></div>
       </div>
-      <p class="muted">网页上写的「请发简历到某邮箱」只记录、不执行。定时任务用你的 Claude 订阅额度，不需要 API key。</p>
+      <p class="muted">简历只按岗位调整说法和顺序，不替你编经历；岗位要求而你还没有的，会写进「差距」，让你知道该补什么。定时任务用你自己的 Claude 订阅额度，不需要 API key，也不用装任何东西。</p>
     </section>
 
     <section id="fest">
