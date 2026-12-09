@@ -13,6 +13,8 @@
    TYPE LXGW WenKai (subset) for warm handwritten Chinese, Poppins Light for numerals, system sans for body
    LAYOUT laptop: character and photo left, pad centre, sun and note right, word bottom right; phone: character and sun small, pad fills the width */
 @font-face{font-family:WK;src:url(data:font/woff2;base64,__WK__) format("woff2");font-display:swap}
+@font-face{font-family:LC;src:url(data:font/woff2;base64,__LC__) format("woff2");font-display:swap}
+@font-face{font-family:PP;src:url(data:font/woff2;base64,__PP__) format("woff2");font-weight:200;font-display:swap}
 @font-face{font-family:Pop;src:url(data:font/woff2;base64,__POP__) format("woff2");font-weight:300;font-display:swap}
 :root{color-scheme:light dark;--bg:light-dark(#eef0ee,#1b2029);--ink:light-dark(#24262a,#eef0f2);--soft:light-dark(#5f646b,#b9bec6);--paper:#fffcf3;--pink:#2c2a26;--pmuted:#8a8478;--red:#df4a32;--blue:#7b98cf;--rule:#e7e0d1;--tex:none}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -30,12 +32,12 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .scape{position:fixed;inset:0;width:100%;height:100%;z-index:-2;transition:opacity .9s ease;pointer-events:none;background:var(--print,#eef0ee)}
 .grain{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.28;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
 .theme{position:fixed;inset:0;z-index:-1;pointer-events:none;color:var(--ink)}
-.kanji{position:absolute;left:5vw;top:12vh;font:600 clamp(72px,10vw,150px)/1 "PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Microsoft YaHei",sans-serif;letter-spacing:-.02em}
-.word{position:absolute;right:3.5vw;bottom:-.17em;font:400 clamp(84px,12.5vw,200px)/1 Didot,"Bodoni 72","Bodoni Moda","Playfair Display","Times New Roman",serif;letter-spacing:-.025em;white-space:nowrap;color:var(--wordc,var(--ink));transition:color .9s}
-.blurb{position:absolute;right:4vw;top:50vh;width:min(272px,20vw);margin:0;padding:14px 16px 13px;font:13.5px/1.7 Georgia,"Songti SC","Noto Serif CJK SC",serif;white-space:pre-line;pointer-events:auto;background:color-mix(in srgb,var(--print,#eef0ee) 86%,transparent);border-radius:2px}
+.kanji{position:absolute;left:5vw;top:11vh;font:400 clamp(84px,11vw,168px)/1 LC,"Kaiti SC",STKaiti,serif;color:var(--tink,var(--ink));transition:color .9s}
+.word{position:absolute;right:4vw;bottom:-.12em;font:200 min(clamp(80px,11.5vw,184px),var(--wfit,99vw))/1 PP,"Comic Sans MS",sans-serif;letter-spacing:.01em;text-transform:lowercase;white-space:nowrap;color:var(--wordc,var(--ink));transition:color .9s}
+.blurb{position:absolute;right:4vw;top:50vh;width:min(272px,20vw);margin:0;padding:14px 16px 13px;font:14px/1.75 WK,"Kaiti SC",serif;white-space:pre-line;pointer-events:auto;background:color-mix(in srgb,var(--print,#eef0ee) 86%,transparent);border-radius:2px}
 .blurb a{color:inherit}
 @media(max-width:1180px){.blurb{display:none}.kanji{left:3vw}}
-@media(max-width:760px){.kanji{font-size:58px;top:78px;left:14px;opacity:.85}.word{font-size:clamp(56px,19vw,110px);right:8px}}
+@media(max-width:760px){.kanji{font-size:64px;top:76px;left:14px;opacity:.85}.word{font-size:clamp(56px,19vw,110px);right:10px}}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px max(4vw,16px)}
 .brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:.02em;color:var(--ink);text-decoration:none}
 .brand svg{width:34px;height:34px}
@@ -185,7 +187,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <p>每天早上，撕一页。今天推荐了哪些岗位、为什么、差在哪，都写在这一页上；投不投、投哪家，你说了算。</p>
       <p>Career Coach 不是要安装的程序，是一套放进 Claude 项目（Project）里的规则书、提示词和模板。一个定时任务每天早上替你找岗位、打分、按岗位微调简历稿、记在本子上，再往手机推一条摘要。</p>
       <p class="muted">每天一个主题：雪、雾、晴、雨、茶、梅、樱、荷、枫，节日换成灯和松，按北京当天的天气和季节选，每撕一页换一个。连不上天气服务时用示意天气，会写「示意」。日历上的公司和数据都是虚构的示例。</p>
-      <p class="muted">背景是把 <a href="https://unsplash.com/">Unsplash</a> 的照片（Unsplash License）在浏览器里重新「印」成一幅线刻版画，每张的作者写在页面右侧；照片加载不上时，换成一幅按天气生成的北京山水。天气数据：<a href="https://open-meteo.com/">Open-Meteo</a>（CC BY 4.0）。字体：霞鹜文楷、Poppins（SIL OFL 1.1）。</p>
+      <p class="muted">背景是把 <a href="https://unsplash.com/">Unsplash</a> 的照片（Unsplash License）在浏览器里重新「印」成一幅线刻版画，每张的作者写在页面右侧；照片加载不上时，换成一幅按天气生成的北京山水。天气数据：<a href="https://open-meteo.com/">Open-Meteo</a>（CC BY 4.0）。字体：霞鹜文楷、Poppins、Long Cang、Playpen Sans（SIL OFL 1.1）。</p>
     </section>
 
     <section id="how">
@@ -416,17 +418,17 @@ function figure(g, x, y, fill, line) { g.lineWidth = 1.6; g.strokeStyle = line; 
 
 
 const THEMES = {
-  snow:   {k:"雪", en:"Snow", f:[0.6,0.6], z:1.35,    id:"photo-1514496959998-c01c40915c5f", u:"mountain-covered-with-snow-F-gfrzSIPZo", by:"Inés Álvarez Fdez",     line:"山都白了。今天慢一点，也没关系。"},
-  mist:   {k:"雾", en:"Mist", f:[0.72,0.45], z:1.35,    id:"photo-1477468572316-36979010099d", u:"mountain-with-fogs-r0J9sGBWFOc", by:"Paul Pastourmatzis",    line:"看不清的路，走着走着就清楚了。"},
-  sun:    {k:"晴", en:"Clear", f:[0.49,0.42], z:1.3,   id:"photo-1772759944867-37a2199b6392", by:"Andy Wang",             line:"冬天的太阳很短，晒一晒再出发。"},
-  rain:   {k:"雨", en:"Rain", f:[0.37,0.62], z:1.35,    id:"photo-1762087033966-5def52253e3b", by:"Emanuele Bono",         line:"下雨天，打把伞，慢慢走。"},
-  tea:    {k:"茶", en:"Tea", f:[0.4,0.4], z:1.3,     id:"photo-1758390286386-87c9d78cf9be", u:"lush-green-tea-plantation-on-a-hillside-phgLWISjkVw", by:"Rohit Dey",             line:"阴天，先给自己泡一杯热的。"},
-  plum:   {k:"梅", en:"Plum", f:[0.45,0.5], z:1.1,    id:"photo-1769919296628-48171b2925e7", u:"white-plum-blossoms-against-a-clear-blue-sky-L6_DI-LRSR8", by:"kuangkuang xia",        line:"梅花在最冷的时候开。"},
-  sakura: {k:"樱", en:"Sakura", f:[0.45,0.25], z:1,  id:"photo-1614766057193-b407080e2cdb", u:"pink-cherry-blossom-tree-under-blue-sky-RlxP6WGmfP0", by:"MAK",                   line:"春天会来，好岗位也会。"},
-  lotus:  {k:"荷", en:"Lotus", f:[0.45,0.42], z:1,   id:"photo-1544165118-ed65c4473a1b", u:"close-up-photography-of-pink-petaled-flower-2PX8L5zPLwc",   by:"michael joiner",        line:"夏天的事，慢慢开。"},
-  maple:  {k:"枫", en:"Maple", f:[0.45,0.5], z:1,   id:"photo-1623039925595-bb30257f6717", u:"red-maple-leaf-in-close-up-photography-rydTSO7xB5A", by:"Cole Keister",          line:"秋天适合收获，也适合重新出发。"},
-  lantern:{k:"灯", en:"Lantern", f:[0.62,0.45], z:1, id:"photo-1556658058-d1efaede40ed",   by:"Kit Suman",             line:"新年好，灯都亮了。"},
-  pine:   {k:"松", en:"Pine", f:[0.52,0.42], z:1.2,    id:"photo-1643450548656-63d89ad8840f", u:"a-lone-pine-tree-in-a-snowy-field-QdYy-EcUTjA", by:"iuliu illes",           line:"雪里的松树，最耐冷。"}
+  snow:   {k:"雪", en:"Snow", pal:{ink:"#4c5868"}, f:[0.6,0.6], z:1.35,    id:"photo-1514496959998-c01c40915c5f", u:"mountain-covered-with-snow-F-gfrzSIPZo", by:"Inés Álvarez Fdez",     line:"山都白了。今天慢一点，也没关系。"},
+  mist:   {k:"雾", en:"Mist", pal:{ink:"#545b64"}, f:[0.72,0.45], z:1.35,    id:"photo-1477468572316-36979010099d", u:"mountain-with-fogs-r0J9sGBWFOc", by:"Paul Pastourmatzis",    line:"看不清的路，走着走着就清楚了。"},
+  sun:    {k:"晴", en:"Clear", pal:{ink:"#4f5f70", acc:"#c4a062", ah:.11}, f:[0.49,0.42], z:1.3,   id:"photo-1772759944867-37a2199b6392", by:"Andy Wang",             line:"冬天的太阳很短，晒一晒再出发。"},
+  rain:   {k:"雨", en:"Rain", pal:{ink:"#4a525b", acc:"#6286ad", ah:.6}, f:[0.37,0.62], z:1.35,    id:"photo-1762087033966-5def52253e3b", by:"Emanuele Bono",         line:"下雨天，打把伞，慢慢走。"},
+  tea:    {k:"茶", en:"Tea", pal:{ink:"#56664f"}, f:[0.4,0.4], z:1.3,     id:"photo-1758390286386-87c9d78cf9be", u:"lush-green-tea-plantation-on-a-hillside-phgLWISjkVw", by:"Rohit Dey",             line:"阴天，先给自己泡一杯热的。"},
+  plum:   {k:"梅", en:"Plum", pal:{ink:"#5a5258", acc:"#c08480", ah:.02}, f:[0.45,0.5], z:1.1,    id:"photo-1769919296628-48171b2925e7", u:"white-plum-blossoms-against-a-clear-blue-sky-L6_DI-LRSR8", by:"kuangkuang xia",        line:"梅花在最冷的时候开。"},
+  sakura: {k:"樱", en:"Sakura", pal:{ink:"#626a7a", acc:"#d39aa2", ah:.95}, f:[0.45,0.25], z:1,  id:"photo-1614766057193-b407080e2cdb", u:"pink-cherry-blossom-tree-under-blue-sky-RlxP6WGmfP0", by:"MAK",                   line:"春天会来，好岗位也会。"},
+  lotus:  {k:"荷", en:"Lotus", pal:{ink:"#4f604f", acc:"#cc8a9c", ah:.92}, f:[0.45,0.42], z:1,   id:"photo-1544165118-ed65c4473a1b", u:"close-up-photography-of-pink-petaled-flower-2PX8L5zPLwc",   by:"michael joiner",        line:"夏天的事，慢慢开。"},
+  maple:  {k:"枫", en:"Maple", pal:{ink:"#645a55", acc:"#bf6049", ah:.03}, f:[0.45,0.5], z:1,   id:"photo-1623039925595-bb30257f6717", u:"red-maple-leaf-in-close-up-photography-rydTSO7xB5A", by:"Cole Keister",          line:"秋天适合收获，也适合重新出发。"},
+  lantern:{k:"灯", en:"Lantern", pal:{ink:"#4e535d", acc:"#c65a3e", ah:.04}, f:[0.62,0.45], z:1, id:"photo-1556658058-d1efaede40ed",   by:"Kit Suman",             line:"新年好，灯都亮了。"},
+  pine:   {k:"松", en:"Pine", pal:{ink:"#3c4843"}, f:[0.52,0.42], z:1.2,    id:"photo-1643450548656-63d89ad8840f", u:"a-lone-pine-tree-in-a-snowy-field-QdYy-EcUTjA", by:"iuliu illes",           line:"雪里的松树，最耐冷。"}
 };
 const themeOf = d => {
   const f = festOf(d), c = wxOf(d).code, m = d.getMonth(), md = m*100 + d.getDate();
@@ -451,7 +453,7 @@ let front = 0, ticket = 0, shown = null;
 const caption = (d, key, printed) => {
   const t = THEMES[key], w = wxOf(d), bl = document.getElementById("blurb");
   document.getElementById("kanji").textContent = t.k;
-  document.getElementById("word").textContent = t.en;
+  const wd = document.getElementById("word"); wd.textContent = t.en; wd.style.setProperty("--wfit", (30 / (t.en.length * .5)).toFixed(1) + "vw");
   bl.textContent = `${t.k} · ${t.en}\n北京今天${wxName(w.code)}，${deg(w.tmin)} / ${deg(w.tmax)}${w.real ? "" : "（示意）"}。\n${t.line}\n\n`;
   if (printed) { const a = document.createElement("a"); a.href = t.u ? `https://unsplash.com/photos/${t.u}` : `https://images.unsplash.com/${t.id}`; a.textContent = `照片 ${t.by} · Unsplash`; a.style.whiteSpace = "nowrap"; a.rel = "noopener"; bl.appendChild(a); }
   else bl.appendChild(document.createTextNode("照片没加载上，先看一幅生成的北京。"));
@@ -460,12 +462,12 @@ const drawDay = async (cv, d) => {
   const key = themeOf(d), r = rng(seedOf(d)), im = await photo(key);
   /* wide screens: the calendar sits in the middle, so the photo's subject goes to the lower left, where nothing covers it */
   const t = THEMES[key], wide = innerWidth / innerHeight > 1.15;
-  const opt = wide ? {seed: seedOf(d) % 97 + 1, zoom: t.z, focusX: t.f[0], placeX: .17 + r() * .07, focusY: t.f[1], placeY: .62 + r() * .08, dark: isDark()}
-                   : {seed: seedOf(d) % 97 + 1, anchorX: .35 + r() * .3, anchorY: .4 + r() * .2, dark: isDark()};
+  const opt = wide ? {pal: t.pal, seed: seedOf(d) % 97 + 1, zoom: t.z, focusX: t.f[0], placeX: .17 + r() * .07, focusY: t.f[1], placeY: .62 + r() * .08, dark: isDark()}
+                   : {pal: t.pal, seed: seedOf(d) % 97 + 1, anchorX: .35 + r() * .3, anchorY: .4 + r() * .2, dark: isDark()};
   const res = im && PRINT.draw(cv, im, opt);
   const root = document.documentElement.style;
-  if (res) { root.setProperty("--print", res.paper); if (res.word) root.setProperty("--wordc", res.word); else root.removeProperty("--wordc"); }
-  else { drawScape(cv, d); root.setProperty("--print", isDark() ? "#151a24" : "#eef0ee"); root.removeProperty("--wordc"); }
+  if (res) { root.setProperty("--print", res.paper); if (res.word) root.setProperty("--wordc", res.word); else root.removeProperty("--wordc"); if (opt.dark) root.removeProperty("--tink"); else root.setProperty("--tink", res.ink); }
+  else { drawScape(cv, d); root.setProperty("--print", isDark() ? "#151a24" : "#eef0ee"); root.removeProperty("--wordc"); root.removeProperty("--tink"); }
   return {key, printed: !!res};
 };
 const applyTheme = async d => {

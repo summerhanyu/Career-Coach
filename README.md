@@ -108,4 +108,4 @@ python3 tools/check_draft.py examples/简历底版_样例.md examples/定制稿_
 
 <br>
 
-<sub>[MIT](LICENSE)，随便改，随便用。主页字体：霞鹜文楷（LXGW WenKai）与 Poppins，均为 SIL Open Font License 1.1。背景照片来自 [Unsplash](https://unsplash.com/)（Unsplash License），在浏览器里重绘，作者署名在页面上。天气数据：[Open-Meteo](https://open-meteo.com/)（CC BY 4.0）。</sub>
+<sub>[MIT](LICENSE)，随便改，随便用。主页字体：霞鹜文楷（LXGW WenKai）、Poppins、Long Cang、Playpen Sans，均为 SIL Open Font License 1.1。背景照片来自 [Unsplash](https://unsplash.com/)（Unsplash License），在浏览器里重绘，作者署名在页面上。天气数据：[Open-Meteo](https://open-meteo.com/)（CC BY 4.0）。</sub>

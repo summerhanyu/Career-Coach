@@ -14,6 +14,12 @@ def sub(path, text):
     b = io.BytesIO(); f.flavor = 'woff2'; f.save(b); return b.getvalue()
 wk = sub('site/fonts/LXGWWenKai-Regular.ttf', ''.join(sorted(c for c in chars if ord(c) > 32)))
 pop = sub('site/fonts/Poppins-Light.ttf', ''.join(chr(c) for c in range(32,127)) + '–·')
-out = src.replace('__WK__', base64.b64encode(wk).decode()).replace('__POP__', base64.b64encode(pop).decode())
+# 背景大字：长藏体 Long Cang（主题汉字）、Playpen Sans ExtraLight（主题英文），均为 SIL OFL 1.1，可从 npm 的 @fontsource/long-cang、@fontsource/playpen-sans 取 woff2
+import re as _re
+_k = ''.join(sorted(set(''.join(_re.findall(r'k:"(.)"', src)))))
+_e = ''.join(sorted(set(''.join(_re.findall(r'en:"([^"]+)"', src)).lower())))
+lc = sub('site/fonts/long-cang-chinese-simplified-400-normal.woff2', _k)
+pp = sub('site/fonts/playpen-sans-latin-200-normal.woff2', _e)
+out = src.replace('__WK__', base64.b64encode(wk).decode()).replace('__POP__', base64.b64encode(pop).decode()).replace('__LC__', base64.b64encode(lc).decode()).replace('__PP__', base64.b64encode(pp).decode())
 open('index.html', 'w', encoding='utf-8').write(out)
 print('wk', len(wk)//1024, 'KB; pop', len(pop)//1024, 'KB; page', len(out.encode())//1024, 'KB')
