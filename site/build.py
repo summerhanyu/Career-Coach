@@ -5,7 +5,6 @@ import base64, io, re, sys
 from fontTools import subset
 from fontTools.ttLib import TTFont
 src = open(sys.argv[1] if len(sys.argv)>1 else 'site/src.html', encoding='utf-8').read()
-src = src.replace('/*__PRINTIFY__*/', open('site/printify.js', encoding='utf-8').read().strip())  # 照片转线刻版画的脚本
 chars = set(src) | set("0123456789")
 def sub(path, text):
     f = TTFont(path)
@@ -16,8 +15,8 @@ wk = sub('site/fonts/LXGWWenKai-Regular.ttf', ''.join(sorted(c for c in chars if
 pop = sub('site/fonts/Poppins-Light.ttf', ''.join(chr(c) for c in range(32,127)) + '–·')
 # 背景大字：长藏体 Long Cang（主题汉字）、Playpen Sans ExtraLight（主题英文），均为 SIL OFL 1.1，可从 npm 的 @fontsource/long-cang、@fontsource/playpen-sans 取 woff2
 import re as _re
-_k = ''.join(sorted(set(''.join(_re.findall(r'k:"(.)"', src)))))
-_e = ''.join(sorted(set(''.join(_re.findall(r'en:"([^"]+)"', src)).lower())))
+_k = ''.join(sorted(set(_re.search(r'TERMS = "([^"]+)"', src).group(1)) - {' '}))
+_e = ''.join(sorted(set(''.join(_re.findall(r'font-family="PP[^>]*>([^<]+)<', src))))) or 'a'  # 只截插画里用到的字母
 lc = sub('site/fonts/long-cang-chinese-simplified-400-normal.woff2', _k)
 pp = sub('site/fonts/playpen-sans-latin-200-normal.woff2', _e)
 out = src.replace('__WK__', base64.b64encode(wk).decode()).replace('__POP__', base64.b64encode(pop).decode()).replace('__LC__', base64.b64encode(lc).decode()).replace('__PP__', base64.b64encode(pp).decode())

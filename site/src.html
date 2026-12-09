@@ -16,11 +16,11 @@
 @font-face{font-family:LC;src:url(data:font/woff2;base64,__LC__) format("woff2");font-display:swap}
 @font-face{font-family:PP;src:url(data:font/woff2;base64,__PP__) format("woff2");font-weight:200;font-display:swap}
 @font-face{font-family:Pop;src:url(data:font/woff2;base64,__POP__) format("woff2");font-weight:300;font-display:swap}
-:root{color-scheme:light dark;--bg:light-dark(#eef0ee,#1b2029);--ink:light-dark(#24262a,#eef0f2);--soft:light-dark(#5f646b,#b9bec6);--paper:#fffcf3;--pink:#2c2a26;--pmuted:#8a8478;--red:#df4a32;--blue:#7b98cf;--rule:#e7e0d1;--tex:none}
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f1,#1b1e24);--ink:light-dark(#24262a,#eef0f2);--soft:light-dark(#5f646b,#b9bec6);--paper:#fffcf3;--pink:#2c2a26;--pmuted:#8a8478;--red:#df4a32;--blue:#7b98cf;--rule:#e7e0d1;--tex:none}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;min-height:100%}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{background:var(--tint,var(--bg));transition:background-color .6s ease;color:var(--ink);font:16px/1.6 "PingFang SC","Hiragino Sans GB","Noto Sans CJK SC","Noto Sans SC","Microsoft YaHei",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 .wk{font-family:WK,"Kaiti SC","STKaiti",serif}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -29,15 +29,32 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 <body>
 
 <style>
-.scape{position:fixed;inset:0;width:100%;height:100%;z-index:-2;transition:opacity .9s ease;pointer-events:none;background:var(--print,#eef0ee)}
-.grain{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.28;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
-.theme{position:fixed;inset:0;z-index:-1;pointer-events:none;color:var(--ink)}
-.kanji{position:absolute;left:5vw;top:11vh;font:400 clamp(84px,11vw,168px)/1 LC,"Kaiti SC",STKaiti,serif;color:var(--tink,var(--ink));transition:color .9s}
-.word{position:absolute;right:4vw;bottom:-.12em;font:200 min(clamp(80px,11.5vw,184px),var(--wfit,99vw))/1 PP,"Comic Sans MS",sans-serif;letter-spacing:.01em;text-transform:lowercase;white-space:nowrap;color:var(--wordc,var(--ink));transition:color .9s}
-.blurb{position:absolute;right:4vw;top:50vh;width:min(272px,20vw);margin:0;padding:14px 16px 13px;font:14px/1.75 WK,"Kaiti SC",serif;white-space:pre-line;pointer-events:auto;background:color-mix(in srgb,var(--print,#eef0ee) 86%,transparent);border-radius:2px}
-.blurb a{color:inherit}
-@media(max-width:1180px){.blurb{display:none}.kanji{left:3vw}}
-@media(max-width:760px){.kanji{font-size:64px;top:76px;left:14px;opacity:.85}.word{font-size:clamp(56px,19vw,110px);right:10px}}
+.grain{position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.2;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E")}
+.fact{position:fixed;inset:0;z-index:-1;pointer-events:none;color:var(--ink);transition:opacity .26s ease}
+.fact.swap{opacity:0}
+.fx-fig{position:absolute;margin:0;left:3vw;bottom:5vh;width:min(420px,calc(50vw - 215px - 7vw))}
+.fx-fig svg{display:block;width:100%;height:auto;overflow:visible}
+.fx-txt{position:absolute;right:4vw;top:17vh;width:min(290px,calc(50vw - 215px - 8vw));pointer-events:auto}
+.fx-txt p{margin:0}
+.fx-txt .nb{white-space:nowrap}
+.fx-tag{font:13px/1.4 WK,serif;letter-spacing:.22em;color:var(--soft);margin-bottom:16px!important}
+.fx-pre{font:15px/1.5 WK,serif;color:var(--soft)}
+.fx-num{font-family:Pop,sans-serif;line-height:1;margin:4px 0 10px!important;white-space:nowrap}
+.fx-num b{font-weight:300;font-size:clamp(60px,6.6vw,100px);letter-spacing:-.02em}
+.fx-num small{font:22px/1 WK,serif;margin:0 .35em 0 .15em}
+.fx-daybar{display:block;width:100%;max-width:260px;margin:0 0 14px}
+.fx-lead{font:19px/1.6 WK,serif;margin-bottom:10px!important}
+.fx-more{font:14.5px/1.85 WK,serif;color:var(--soft);margin-bottom:18px!important}
+.fx-src{font-size:12px;line-height:1.6;color:var(--soft)}
+.fx-src a{color:inherit}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .fx-fig svg{filter:invert(.86) hue-rotate(180deg)}}
+:root[data-theme=dark] .fx-fig svg{filter:invert(.86) hue-rotate(180deg)}
+@media(max-width:1100px){
+  .fact{position:static;inset:auto;z-index:auto;pointer-events:auto;display:grid;grid-template-columns:minmax(110px,36%) 1fr;gap:18px;align-items:center;max-width:430px;margin:28px auto 44px;padding:0 max(4vw,16px)}
+  .fx-fig,.fx-txt{position:static;width:auto}
+  .fx-num b{font-size:54px}
+  .fx-lead{font-size:17px}
+}
 .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px max(4vw,16px)}
 .brand{display:flex;align-items:center;gap:10px;font-size:21px;letter-spacing:.02em;color:var(--ink);text-decoration:none}
 .brand svg{width:34px;height:34px}
@@ -47,14 +64,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .menu{display:none;font-size:15px;letter-spacing:.12em;padding:10px 4px}
 @media(max-width:760px){.nav{display:none}.menu{display:block}}
 </style>
-<canvas class="scape" id="bgA" aria-hidden="true"></canvas>
-<canvas class="scape" id="bgB" aria-hidden="true" style="opacity:0"></canvas>
 <div class="grain" aria-hidden="true"></div>
-<div class="theme">
-  <div class="kanji" id="kanji" aria-hidden="true"></div>
-  <div class="word" id="word" aria-hidden="true"></div>
-  <p class="blurb" id="blurb"></p>
-</div>
 <header class="top">
   <a class="brand wk" href="#" aria-label="Career Coach 首页">
     <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 9l3 2.5 3-2.5 3 2.5 3-2.5 3 2.5 3-2.5 3 2.5 3-2.5V33a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2z"/><circle cx="16" cy="21" r="1.2" fill="currentColor"/><circle cx="24" cy="21" r="1.2" fill="currentColor"/><path d="M16.5 26q3.5 3 7 0"/></svg>
@@ -142,6 +152,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
     <button id="todayBtn" class="wk" hidden>回到今天</button>
   </div>
   <p class="note" id="note" hidden></p>
+  <aside class="fact" id="fact" aria-label="今日冷知识"><figure class="fx-fig" id="factFig"></figure><div class="fx-txt" id="factTxt"></div></aside>
 </main>
 
 <style>
@@ -186,8 +197,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <h2 class="wk">这是什么</h2>
       <p>每天早上，撕一页。今天推荐了哪些岗位、为什么、差在哪，都写在这一页上；投不投、投哪家，你说了算。</p>
       <p>Career Coach 不是要安装的程序，是一套放进 Claude 项目（Project）里的规则书、提示词和模板。一个定时任务每天早上替你找岗位、打分、按岗位微调简历稿、记在本子上，再往手机推一条摘要。</p>
-      <p class="muted">每天一个主题：雪、雾、晴、雨、茶、梅、樱、荷、枫，节日换成灯和松，按北京当天的天气和季节选，每撕一页换一个。连不上天气服务时用示意天气，会写「示意」。日历上的公司和数据都是虚构的示例。</p>
-      <p class="muted">背景是把 <a href="https://unsplash.com/">Unsplash</a> 的照片（Unsplash License）在浏览器里重新「印」成一幅线刻版画，每张的作者写在页面右侧；照片加载不上时，换成一幅按天气生成的北京山水。天气数据：<a href="https://open-meteo.com/">Open-Meteo</a>（CC BY 4.0）。字体：霞鹜文楷、Poppins、Long Cang、Playpen Sans（SIL OFL 1.1）。</p>
+      <p class="muted">日历背后每天换一条冷知识：平常是求职相关的数据，二十四节气当天换成这个节气的小知识和北京的白昼长短。每条都写了出处。日历上的公司和数据都是虚构的示例。</p>
+      <p class="muted">天气数据：<a href="https://open-meteo.com/">Open-Meteo</a>（CC BY 4.0），连不上时用示意天气，会写「示意」。字体：霞鹜文楷、Poppins、Long Cang、Playpen Sans（SIL OFL 1.1）。插画都是这个页面自己画的。</p>
     </section>
 
     <section id="how">
@@ -225,7 +236,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
     <section id="fest">
       <h2 class="wk">节日限定</h2>
-      <p>圣诞节前后三天，主题换成雪里的松树；春节前后三天，换成灯笼；二十四节气当天，日历上盖一枚节气印章，那句话也换成节气的。</p>
+      <p>圣诞节和春节前后三天，日历换上节日的印章、宜忌和那句话；二十四节气当天，盖一枚节气印章，背后的冷知识也换成这个节气的。</p>
       <button class="pill wk" data-preview="xmas">预览圣诞</button><button class="pill wk" data-preview="cny">预览春节</button><button class="pill wk" data-preview="term">预览下一个节气</button>
       <p class="muted">预览用的是示意天气；回到今天就恢复。</p>
     </section>
@@ -319,164 +330,142 @@ const paperTex = tile(360, (g, s) => { const r = rng(7);
 });
 document.documentElement.style.setProperty("--tex", `url(${paperTex.toDataURL("image/png")})`);
 
-/* ---------- daily theme: a photo, re-printed as a line engraving ---------- */
+/* ---------- daily fun fact: a job-search fact on ordinary days, the solar term on term days ---------- */
+const INK = "#2f3540", RED = "#df4a32", YEL = "#f0c45a";
+const r1 = n => Math.round(n * 10) / 10;
+const polar = (cx, cy, r, deg) => [r1(cx + r * Math.sin(deg * Math.PI / 180)), r1(cy - r * Math.cos(deg * Math.PI / 180))];
+
+/* 7.4 seconds: a stopwatch dial with the first 7.4 of its 60 seconds filled, a resume on top, and an F-shaped gaze path */
+const figSeconds = () => {
+  const cx = 200, cy = 322, R = 158, a = 7.4 / 60 * 360, [ex, ey] = polar(cx, cy, R, a), [hx, hy] = polar(cx, cy, R - 22, a);
+  let ticks = ""; for (let i = 0; i < 60; i++) { const L = i % 5 ? 6 : 13, [x0, y0] = polar(cx, cy, R - 4, i * 6), [x1, y1] = polar(cx, cy, R - 4 - L, i * 6); ticks += `M${x0} ${y0}L${x1} ${y1}`; }
+  const [bx, by] = polar(cx, cy, R + 6, 45), [bx2, by2] = polar(cx, cy, R + 20, 45), [lx, ly] = polar(cx, cy, R + 26, a / 2);
+  const gaze = [[124, 300], [150, 298], [184, 299], [221, 302], [125, 333], [158, 334], [190, 336], [126, 368], [128, 398], [152, 400], [129, 430]];
+  const bars = [[117, 326, 86, 4.5], [117, 338, 120, 3.5], [117, 346, 104, 3.5], [117, 360, 60, 4.5], [117, 372, 118, 3.5], [117, 380, 96, 3.5], [117, 394, 70, 4.5], [117, 406, 112, 3.5], [117, 414, 90, 3.5], [117, 428, 54, 4.5], [117, 440, 116, 3.5], [117, 448, 80, 3.5]];
+  return `<svg viewBox="0 0 400 600" role="img" aria-label="秒表盘上填满了前 7.4 秒，上面放着一份简历，红点画出视线的 F 形路线">
+  <path d="M${cx} ${cy}L${cx} ${cy - R}A${R} ${R} 0 0 1 ${ex} ${ey}Z" fill="${YEL}" opacity=".9"/>
+  <g fill="none" stroke="${INK}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="${cx}" cy="${cy}" r="${R}"/><path d="${ticks}" stroke-width="1.4" opacity=".55"/>
+    <rect x="${cx - 15}" y="${cy - R - 30}" width="30" height="16" rx="5"/><path d="M${cx} ${cy - R - 14}V${cy - R}"/>
+    <path d="M${bx} ${by}L${bx2} ${by2}" stroke-width="7"/>
+    <path d="M${cx} ${cy}L${hx} ${hy}" stroke="${RED}" stroke-width="2.4"/>
+  </g>
+  <circle cx="${cx}" cy="${cy}" r="5" fill="${RED}"/>
+  <text x="${lx}" y="${ly}" font-family="Pop,sans-serif" font-size="15" fill="${INK}" text-anchor="middle">7.4″</text>
+  <g transform="rotate(-7 170 380)">
+    <rect x="100" y="282" width="168" height="196" rx="5" fill="#fff" stroke="${INK}" stroke-width="1.8"/>
+    <rect x="117" y="297" width="70" height="8" rx="2" fill="${INK}"/><rect x="117" y="310" width="104" height="3.5" rx="1.5" fill="#c8ccd2"/>
+    ${bars.map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.5" fill="${h > 4 ? "#7d8590" : "#d8dbe0"}"/>`).join("")}
+    <path d="M${gaze.map(p => p.join(" ")).join("L")}" fill="none" stroke="${RED}" stroke-width="1.2" stroke-dasharray="2 4" stroke-linecap="round"/>
+    ${gaze.map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${[6, 4, 4.5, 3, 5, 3.5, 3, 4.5, 3.5, 3, 3.5][i]}" fill="${RED}" opacity=".78"/>`).join("")}
+  </g>
+</svg>`;
+};
+
+/* 12.99 million graduates: a dandelion of 1299 seeds, one seed for 10,000 people, a few already drifting off */
+const figGrads = () => {
+  const cx = 196, cy = 228, R = 132, N = 1299, FLY = 19, IN = N - FLY;
+  let me = 0, best = -1e9; for (let i = IN - 120; i < IN; i++) { const t = i * 2.399963, sc = Math.cos(t) * .7 - Math.sin(t) * .7; if (sc > best) { best = sc; me = i; } }
+  let dots = "";
+  for (let i = 0; i < IN; i++) { const r = R * Math.sqrt((i + .5) / IN), t = i * 2.399963, x = r1(cx + r * Math.cos(t)), y = r1(cy + r * Math.sin(t));
+    if (i === me) continue; dots += `<circle cx="${x}" cy="${y}" r="1.75" fill="${i % 3 ? "#93ab9f" : "#bccbc3"}"/>`; }
+  const mr = R * Math.sqrt((me + .5) / IN), mt = me * 2.399963, mx = r1(cx + mr * Math.cos(mt)), my = r1(cy + mr * Math.sin(mt));
+  let rs = 11; const rnd = () => (rs = rs * 16807 % 2147483647) / 2147483647;
+  let fly = "";
+  for (let i = 0; i < FLY; i++) { const x = r1(30 + rnd() * 250), y = r1(16 + rnd() * 58 + (i % 4) * 4), s = .8 + rnd() * .5, rot = r1(-30 + rnd() * 50);
+    fly += `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${r1(s)})"><path d="M0 0V10M0 0L-5 -4M0 0L-2 -6M0 0L2 -6M0 0L5 -4" stroke="#93ab9f" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="0" cy="11" r="1.6" fill="#93ab9f"/></g>`; }
+  return `<svg viewBox="0 0 400 600" role="img" aria-label="一朵由 1299 粒种子组成的蒲公英，有几粒已经飞走，茎下站着一个小人">
+  ${fly}
+  <path d="M203 596C213 486 186 372 197 ${cy + 14}" fill="none" stroke="#5f6e66" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M203 560C180 548 168 528 160 506C178 512 194 528 203 548M205 572C224 556 240 548 258 546C246 562 226 574 206 582" fill="none" stroke="#5f6e66" stroke-width="1.6" stroke-linejoin="round"/>
+  ${dots}
+  <circle cx="${cx}" cy="${cy}" r="9" fill="#d9c79b"/>
+  <circle cx="${mx}" cy="${my}" r="3.6" fill="${RED}"/>
+  <path d="M${mx + 3} ${my - 3}L${r1(mx + 26)} ${r1(my - 26)}H${r1(mx + 40)}" fill="none" stroke="${RED}" stroke-width="1" stroke-linecap="round"/>
+  <text x="${r1(mx + 44)}" y="${r1(my - 21)}" font-family="WK,serif" font-size="15" fill="${RED}">你在这一粒里</text>
+  <g fill="none" stroke="${INK}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="146" cy="552" r="5.5"/><path d="M146 558V578M146 578L140 596M146 578L152 596M146 564L139 573M146 564L153 558"/><path d="M118 597H262"/>
+  </g>
+</svg>`;
+};
+
+/* 大雪: a snow-capped corner bracket, pine sprigs, a small red bird, falling snow */
+const sprig = (x, y, ang, len, col) => { let s = `<g transform="translate(${x} ${y}) rotate(${ang})" stroke="${col}" stroke-linecap="round" fill="none"><path d="M0 0L${len} 0" stroke-width="1.6"/>`;
+  for (let k = 6; k < len; k += 4.5) { const l = 9 - k / len * 5; s += `<path d="M${k} 0L${r1(k + l * .55)} ${r1(-l)}M${k} 0L${r1(k + l * .55)} ${r1(l)}" stroke-width="1.1"/>`; }
+  return s + `<path d="M${len - 10} -3Q${len - 4} -9 ${len + 2} -3Z" fill="#fff" stroke="none"/></g>`; };
+const figSnow = () => {
+  let rs = 5; const rnd = () => (rs = rs * 16807 % 2147483647) / 2147483647;
+  let flakes = ""; for (let i = 0; i < 46; i++) flakes += `<circle cx="${r1(rnd() * 400)}" cy="${r1(rnd() * 600)}" r="${r1(1.2 + rnd() * 2.2)}" fill="#fff" opacity="${r1(.6 + rnd() * .4)}"/>`;
+  return `<svg viewBox="0 0 400 600" role="img" aria-label="积着雪的直角木框上长出松枝，框顶停着一只小红鸟，四周飘着雪">
+  ${flakes}
+  <path d="M86 150H338L338 164H120V528H86Z" fill="#3c4650"/>
+  <path d="M80 152C80 138 96 134 104 140C110 128 130 130 134 140C144 130 164 132 168 142C178 132 198 134 202 144C214 136 232 138 236 146C248 140 266 142 270 150C282 144 300 146 304 152C316 148 332 150 340 156L338 160H84Z" fill="#fff"/>
+  <path d="M84 160C76 166 76 180 86 184V160Z" fill="#fff"/>
+  ${sprig(86, 210, 200, 54, "#4f6b5e")}${sprig(86, 262, 168, 66, "#6f8b7d")}${sprig(86, 330, 196, 48, "#4f6b5e")}${sprig(86, 420, 172, 58, "#6f8b7d")}
+  ${sprig(170, 150, 285, 44, "#4f6b5e")}${sprig(230, 164, 80, 52, "#6f8b7d")}${sprig(300, 164, 96, 38, "#4f6b5e")}
+  <g transform="translate(262 134)">
+    <path d="M-12 4Q-24 8 -30 2Q-22 -2 -12 -2Z" fill="#3c4650"/>
+    <ellipse cx="0" cy="0" rx="13" ry="10" fill="#c8553d"/><circle cx="10" cy="-7" r="7" fill="#c8553d"/>
+    <path d="M16 -8L22 -6L16 -4Z" fill="#e8b04a"/><circle cx="12" cy="-8.5" r="1.3" fill="${INK}"/>
+    <path d="M-6 -2Q0 4 7 0" fill="none" stroke="#a84330" stroke-width="1.4" stroke-linecap="round"/>
+    <path d="M-2 9V15M3 9V15" stroke="${INK}" stroke-width="1.3" stroke-linecap="round"/>
+  </g>
+  <text font-family="LC,serif" font-size="60" fill="#3c4650"><tspan x="182" y="262">大</tspan><tspan x="182" y="330">雪</tspan></text>
+  <text transform="translate(262 222) rotate(90)" font-family="PP,sans-serif" font-weight="200" font-size="17" letter-spacing=".08em" fill="#3c4650">Major Snow</text>
+</svg>`;
+};
+
+/* Beijing sunrise and sunset (NOAA approximation, within about a minute) */
+const sunOf = d => {
+  const N = Math.round((noon(d) - new Date(d.getFullYear(), 0, 1, 12)) / 86400000) + 1, g = 2 * Math.PI / 365 * (N - 1), rad = Math.PI / 180, lat = 39.9042, lon = 116.4074;
+  const eqt = 229.18 * (.000075 + .001868 * Math.cos(g) - .032077 * Math.sin(g) - .014615 * Math.cos(2 * g) - .040849 * Math.sin(2 * g));
+  const dec = .006918 - .399912 * Math.cos(g) + .070257 * Math.sin(g) - .006758 * Math.cos(2 * g) + .000907 * Math.sin(2 * g) - .002697 * Math.cos(3 * g) + .00148 * Math.sin(3 * g);
+  const ha = Math.acos(Math.cos(90.833 * rad) / (Math.cos(lat * rad) * Math.cos(dec)) - Math.tan(lat * rad) * Math.tan(dec)) / rad;
+  return {rise: 720 - 4 * (lon + ha) - eqt + 480, set: 720 - 4 * (lon - ha) - eqt + 480};
+};
+const hm = m => `${Math.floor(m / 60)}:${String(Math.round(m % 60)).padStart(2, "0")}`;
+const dayBar = ({rise, set}) => { const W = 260, x = m => r1(m / 1440 * W);
+  return `<svg class="fx-daybar" viewBox="0 0 ${W} 40" role="img" aria-label="一天 24 小时里白昼的位置">
+  <rect x="0" y="10" width="${W}" height="8" rx="4" fill="#d5dbe1"/><rect x="${x(rise)}" y="10" width="${r1(x(set) - x(rise))}" height="8" rx="4" fill="${YEL}"/>
+  <g font-family="Pop,sans-serif" font-size="10" fill="#6b7079"><text x="${x(rise)}" y="34" text-anchor="middle">${hm(rise)}</text><text x="${x(set)}" y="34" text-anchor="middle">${hm(set)}</text><text x="0" y="6">0</text><text x="${W}" y="6" text-anchor="end">24</text></g></svg>`; };
+
+const JOB_FACTS = [
+  {fig: figSeconds, num: `<b>7.4</b><small>秒</small>`,
+   lead: "招聘方第一眼|看一份简历，|平均只花 7.4 秒。",
+   more: "眼动实验里，|版面简洁、|小标题清楚、|成果分条写的简历，|被看得更久。|2012 年同一项研究|测出的是 6 秒。",
+   src: "Ladders《Eye-Tracking Study》，2018", href: "https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-7-seconds/541582/"},
+  {fig: figGrads, num: `<b>1299</b><small>万</small>`,
+   lead: "2027 届全国|普通高校毕业生，|预计 1299 万人，|比上一届多 29 万。",
+   more: "图里每一粒|蒲公英种子|代表一万人，|一共 1299 粒。|你不是一个人在找。",
+   src: "教育部，2026 年 11 月 19 日", href: "https://m.gmw.cn/2026-11/19/content_1304587571.htm"}
+];
+const TERM_FACTS = {
+  大雪: {fig: figSnow, tint: "#e8edf0",
+   lead: "大雪，|不是说这天|雪下得大。",
+   more: "名字是个比喻：|天更冷了，|下雪的可能性|比小雪时更大。|古人把大雪分三候：|鹖鴠（寒号鸟）|不再鸣叫，|老虎开始求偶，|荔挺（一种兰草）|抽出新芽。",
+   src: "中国非物质文化遗产网；日出日落按北京坐标计算", href: "https://www.ihchina.cn/solarzx_details/26704.html"}
+};
+const factOf = d => {
+  const t = festOf(d).term;
+  if (t && TERM_FACTS[t]) { const s = sunOf(d), len = s.set - s.rise;
+    return {...TERM_FACTS[t], tag: `二十四节气 · ${t}`, num: `<b>${Math.floor(len / 60)}</b><small>小时</small><b>${Math.round(len % 60)}</b><small>分</small>`, pre: "北京今天的白昼", bar: dayBar(s)}; }
+  const k = Math.floor(noon(d).getTime() / 86400000);
+  return {...JOB_FACTS[((k % JOB_FACTS.length) + JOB_FACTS.length) % JOB_FACTS.length], tag: "求职冷知识"};
+};
 const isDark = () => { const t = document.documentElement.dataset.theme; return t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches; };
-const hex = h => [1,3,5].map(i => parseInt(h.slice(i, i+2), 16));
-const mix = (a, b, t) => { const A = hex(a), B = hex(b); return "#" + A.map((v, i) => Math.round(v + (B[i]-v)*t).toString(16).padStart(2,"0")).join(""); };
-/*__PRINTIFY__*/
-
-const grain = tile(160, (g, s) => { const im = g.createImageData(s, s); for (let i = 0; i < im.data.length; i += 4) { const v = Math.random()*255; im.data[i] = im.data[i+1] = im.data[i+2] = v; im.data[i+3] = 38; } g.putImageData(im, 0, 0); });
-/* fallback when the photo cannot load (offline, or a sandbox that blocks images): a generated Beijing landscape */
-const PAL = [ // by mean temperature: [limit, paper, sky, ink1, ink2, accent]
-  [-4, "#eef1f2", "#cfdbe6", "#7e95b8", "#283656", "#e2513a"],
-  [5, "#efefeb", "#d9dfe0", "#93a6ab", "#34444d", "#df4a32"],
-  [15, "#f1efe7", "#e3e3d2", "#a8b292", "#46553f", "#e0763d"],
-  [24, "#f3ede2", "#efdcc3", "#d39d6c", "#6f4636", "#d9482f"],
-  [99, "#f5ebdf", "#f3cfac", "#e08a5b", "#83392c", "#c8352a"]];
-const palette = (w, f) => {
-  const mean = (w.tmax + w.tmin) / 2; let [, paper, sky, ink1, ink2, acc] = PAL.find(p => mean <= p[0]);
-  if (f.xmas) { ink2 = "#24453a"; acc = "#d8392c"; }
-  if (f.cny) { sky = "#f4dcc8"; ink1 = "#d98a6a"; ink2 = "#6e2a22"; acc = "#d6342a"; }
-  if (isDark()) { paper = "#151a24"; sky = mix(ink2, "#0c1018", .5); ink1 = mix(ink1, "#1a2130", .35); ink2 = mix(ink1, "#0a0d14", .45); }
-  return {paper, sky, ink1, ink2, acc, dark: isDark()};
-};
-const drawScape = (cv, d) => {
-  const w = wxOf(d), f = festOf(d), p = palette(w, f), r = rng(seedOf(d) * 7 + 3);
-  const dpr = Math.min(1.5, window.devicePixelRatio || 1), W = innerWidth, H = innerHeight;
-  cv.width = Math.round(W*dpr); cv.height = Math.round(H*dpr);
-  const g = cv.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const code = w.code, rain = code >= 51 && code <= 67 || code >= 80 && code <= 82 || code >= 95, snow = code >= 71 && code <= 77 || code === 85 || code === 86 || !!f.xmas, fog = code === 45 || code === 48, cloudy = code >= 2 && code <= 3;
-  /* sky: flat printed bands */
-  const bands = 7;
-  for (let i = 0; i < bands; i++) { g.fillStyle = mix(p.paper, p.sky, (i + 1) / bands * (fog ? .55 : 1)); g.fillRect(0, H*.62*i/bands - 1, W, H*.62/bands + 2); }
-  g.fillStyle = p.sky; g.fillRect(0, H*.62, W, H*.38);
-  /* halftone dots fading down */
-  g.fillStyle = p.ink1; g.globalAlpha = p.dark ? .18 : .13;
-  for (let y = 6; y < H*.42; y += 11) for (let x = (y/11 % 2) * 5.5; x < W; x += 11) { const rad = 1.7 * (1 - y / (H*.42)); if (rad > .15) { g.beginPath(); g.arc(x, y, rad, 0, 7); g.fill(); } }
-  g.globalAlpha = 1;
-  /* sun or moon, printed twice slightly out of register */
-  const sx = W * (.7 + r()*.18), sy = H * (.16 + r()*.1), sr = Math.min(W, H) * (code === 0 ? .062 : .05);
-  if ((rain || snow) && !p.dark) { g.fillStyle = mix(p.paper, p.sky, .25); g.globalAlpha = .7; g.beginPath(); g.arc(sx, sy, sr*.9, 0, 7); g.fill(); g.globalAlpha = 1; }
-  else {
-    g.globalCompositeOperation = p.dark ? "source-over" : "multiply";
-    g.fillStyle = p.dark ? "#efe7d2" : p.acc; g.globalAlpha = fog ? .45 : cloudy ? .75 : .95; g.beginPath(); g.arc(sx, sy, sr, 0, 7); g.fill();
-    g.fillStyle = p.dark ? p.sky : p.ink1; g.globalAlpha = p.dark ? 1 : .28; g.beginPath(); g.arc(sx + (p.dark ? sr*.42 : 5), sy + (p.dark ? -sr*.18 : 4), sr * (p.dark ? .92 : 1), 0, 7); g.fill();
-    g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
-  }
-  if (p.dark) { g.fillStyle = "#efe7d2"; for (let i = 0; i < 70; i++) { g.globalAlpha = .3 + r()*.6; g.fillRect(r()*W, r()*H*.5, 1.4, 1.4); } g.globalAlpha = 1; }
-  /* ghost term name in the sky */
-  /* clouds: long paper strips with an offset ink edge */
-  if (cloudy || fog || rain) { const n = fog ? 5 : 3 + Math.floor(r()*3);
-    for (let i = 0; i < n; i++) { const cy = H*(.1 + r()*.4), cx = r()*W, cw = W*(.18 + r()*.3), ch = 10 + r()*16;
-      g.fillStyle = p.ink1; g.globalAlpha = .22; rr(g, cx + 4, cy + 4, cw, ch); g.fill();
-      g.fillStyle = p.dark ? mix(p.sky, "#ffffff", .12) : p.paper; g.globalAlpha = fog ? .75 : .92; rr(g, cx, cy, cw, ch); g.fill(); g.globalAlpha = 1; } }
-  /* lanterns and fireworks for the Spring Festival */
-  if (f.cny) { [[.14, .18], [.86, .22], [.24, .1]].forEach(([fx, fl]) => lantern(g, W*fx, H*fl, Math.min(W, H)*.035));
-    for (let k = 0; k < 2; k++) { const fx = W*(.35 + r()*.4), fy = H*(.12 + r()*.15), R = 30 + r()*40; g.strokeStyle = k ? "#e8b04a" : p.acc; g.lineWidth = 1.6; g.globalAlpha = .7;
-      for (let a = 0; a < 24; a++) { const t = a/24*Math.PI*2; g.beginPath(); g.moveTo(fx + Math.cos(t)*R*.35, fy + Math.sin(t)*R*.35); g.lineTo(fx + Math.cos(t)*R, fy + Math.sin(t)*R); g.stroke(); } g.globalAlpha = 1; } }
-  /* ridges: Western Hills, far to near */
-  const L = 5, ys = [];
-  for (let k = 0; k < L; k++) {
-    const base = H*(.5 + k*.095), amp = H*(.05 + k*.018), ph = [r()*9, r()*9, r()*9], fr = [.004 + r()*.003, .011 + r()*.006, .03 + r()*.02];
-    const yAt = x => base - amp*(.55*Math.sin(x*fr[0] + ph[0]) + .3*Math.sin(x*fr[1] + ph[1]) + .15*Math.sin(x*fr[2] + ph[2]));
-    ys.push(yAt);
-    const col = mix(p.sky, p.ink2, .22 + k*.19);
-    g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W + 6; x += 6) g.lineTo(x, yAt(x)); g.lineTo(W, H); g.closePath();
-    g.fillStyle = fog ? mix(col, p.paper, .35 - k*.05) : col; g.fill();
-    g.strokeStyle = mix(col, p.paper, .35); g.lineWidth = 1.2; g.beginPath(); for (let x = 0; x <= W + 6; x += 6) g.lineTo(x, yAt(x) - 2); g.stroke();
-    if (snow && k < 4) { g.save(); g.beginPath(); g.moveTo(0, H); for (let x = 0; x <= W + 6; x += 6) g.lineTo(x, yAt(x)); g.lineTo(W, H); g.closePath(); g.clip();
-      g.fillStyle = p.dark ? "#d7dbe3" : "#ffffff"; g.globalAlpha = .55; g.beginPath(); for (let x = 0; x <= W + 6; x += 6) g.lineTo(x, yAt(x) - 1); for (let x = W + 6; x >= 0; x -= 6) g.lineTo(x, yAt(x) + 5 + 4*Math.sin(x*.05)); g.fill(); g.restore(); }
-    if (k === 2) wall(g, yAt, W*.1, W*.42, mix(col, p.ink2, .6));
-  }
-  /* pines for Christmas, a small figure on the near hill */
-  if (f.xmas) { const yN = ys[3]; for (let i = 0; i < 9; i++) { const x = W*(.05 + r()*.9), h = 18 + r()*26; pine(g, x, yN(x) + 4, h, p.ink2); if (i === 0) { g.fillStyle = "#e8b04a"; g.beginPath(); g.arc(x, yN(x) + 4 - h - 3, 2.6, 0, 7); g.fill(); } } }
-  const fx0 = Math.min(W*.14, 160), fy0 = ys[4](fx0); figure(g, fx0, fy0, p.dark ? "#efe7d2" : p.paper, p.ink2);
-  /* weather particles */
-  if (rain) { g.strokeStyle = p.dark ? "#9fb0c8" : p.ink2; g.globalAlpha = .28; g.lineWidth = 1; for (let i = 0; i < (code >= 63 ? 420 : 220); i++) { const x = r()*W, y = r()*H; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 5, y + 14); g.stroke(); } g.globalAlpha = 1; }
-  if (snow) { g.fillStyle = "#ffffff"; for (let i = 0; i < 260; i++) { g.globalAlpha = .55 + r()*.4; g.beginPath(); g.arc(r()*W, r()*H, .8 + r()*2.2, 0, 7); g.fill(); } g.globalAlpha = 1; }
-  if (f.term && !snow && !rain) { const m = d.getMonth(), col = m <= 3 && m >= 1 ? "#e9a3a0" : m >= 7 && m <= 10 ? "#d98a4a" : null;
-    if (col) { g.fillStyle = col; for (let i = 0; i < 46; i++) { g.save(); g.translate(r()*W, r()*H*.75); g.rotate(r()*3); g.globalAlpha = .55 + r()*.4; g.beginPath(); g.ellipse(0, 0, 4 + r()*3, 2 + r()*1.5, 0, 0, 7); g.fill(); g.restore(); } g.globalAlpha = 1; } }
-  /* grain over everything */
-  g.globalCompositeOperation = p.dark ? "screen" : "multiply"; g.globalAlpha = p.dark ? .25 : .5; g.fillStyle = g.createPattern(grain, "repeat"); g.fillRect(0, 0, W, H);
-  g.globalAlpha = 1; g.globalCompositeOperation = "source-over";
-  document.documentElement.style.setProperty("--bg", p.sky);
-};
-function rr(g, x, y, w, h) { const R = h/2; g.beginPath(); g.moveTo(x + R, y); g.lineTo(x + w - R, y); g.arc(x + w - R, y + R, R, -Math.PI/2, Math.PI/2); g.lineTo(x + R, y + h); g.arc(x + R, y + R, R, Math.PI/2, Math.PI*1.5); g.closePath(); }
-function wall(g, yAt, x0, x1, col) { g.strokeStyle = col; g.fillStyle = col; g.lineWidth = 2; g.beginPath(); for (let x = x0; x <= x1; x += 4) g.lineTo(x, yAt(x) - 4); g.stroke();
-  for (let x = x0; x <= x1; x += 8) g.fillRect(x, yAt(x) - 8, 3, 4);
-  [.25, .7].forEach(t => { const x = x0 + (x1 - x0)*t, y = yAt(x); g.fillRect(x - 5, y - 15, 10, 11); g.fillRect(x - 6, y - 17, 3, 3); g.fillRect(x + 3, y - 17, 3, 3); }); }
-function pine(g, x, y, h, col) { g.fillStyle = col; for (let i = 0; i < 3; i++) { const t = y - h*i/3.2, wd = h*(.42 - i*.1); g.beginPath(); g.moveTo(x - wd, t); g.lineTo(x, t - h*.45); g.lineTo(x + wd, t); g.fill(); } }
-function lantern(g, x, top, s) { g.strokeStyle = "#5b2a22"; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, top); g.stroke();
-  g.fillStyle = "#e8b04a"; g.fillRect(x - s*.5, top, s, s*.25); g.fillRect(x - s*.5, top + s*1.9, s, s*.25);
-  g.fillStyle = "#d6342a"; g.beginPath(); g.ellipse(x, top + s*1.15, s*1.05, s*.9, 0, 0, 7); g.fill();
-  g.strokeStyle = "#a8241d"; g.lineWidth = 1; for (const k of [-.5, 0, .5]) { g.beginPath(); g.ellipse(x, top + s*1.15, s*1.05*Math.abs(k || .02), s*.9, 0, 0, 7); g.stroke(); }
-  g.strokeStyle = "#e8b04a"; g.lineWidth = 1.2; for (let i = -2; i <= 2; i++) { g.beginPath(); g.moveTo(x + i*2, top + s*2.15); g.lineTo(x + i*2.4, top + s*2.9); g.stroke(); } }
-function figure(g, x, y, fill, line) { g.lineWidth = 1.6; g.strokeStyle = line; g.fillStyle = fill;
-  g.beginPath(); g.moveTo(x - 9, y + 1); g.quadraticCurveTo(x - 9, y - 15, x, y - 16); g.quadraticCurveTo(x + 9, y - 15, x + 9, y + 1); g.closePath(); g.fill(); g.stroke();
-  g.beginPath(); g.arc(x, y - 23, 7.5, 0, 7); g.fill(); g.stroke();
-  g.beginPath(); g.moveTo(x, y - 30.5); g.quadraticCurveTo(x - 1, y - 36, x - 5, y - 38); g.moveTo(x, y - 30.5); g.quadraticCurveTo(x + 2, y - 36, x + 6, y - 37); g.stroke(); }
-
-
-const THEMES = {
-  snow:   {k:"雪", en:"Snow", pal:{ink:"#4c5868"}, f:[0.6,0.6], z:1.35,    id:"photo-1514496959998-c01c40915c5f", u:"mountain-covered-with-snow-F-gfrzSIPZo", by:"Inés Álvarez Fdez",     line:"山都白了。今天慢一点，也没关系。"},
-  mist:   {k:"雾", en:"Mist", pal:{ink:"#545b64"}, f:[0.72,0.45], z:1.35,    id:"photo-1477468572316-36979010099d", u:"mountain-with-fogs-r0J9sGBWFOc", by:"Paul Pastourmatzis",    line:"看不清的路，走着走着就清楚了。"},
-  sun:    {k:"晴", en:"Clear", pal:{ink:"#4f5f70", acc:"#c4a062", ah:.11}, f:[0.49,0.42], z:1.3,   id:"photo-1772759944867-37a2199b6392", by:"Andy Wang",             line:"冬天的太阳很短，晒一晒再出发。"},
-  rain:   {k:"雨", en:"Rain", pal:{ink:"#4a525b", acc:"#6286ad", ah:.6}, f:[0.37,0.62], z:1.35,    id:"photo-1762087033966-5def52253e3b", by:"Emanuele Bono",         line:"下雨天，打把伞，慢慢走。"},
-  tea:    {k:"茶", en:"Tea", pal:{ink:"#56664f"}, f:[0.4,0.4], z:1.3,     id:"photo-1758390286386-87c9d78cf9be", u:"lush-green-tea-plantation-on-a-hillside-phgLWISjkVw", by:"Rohit Dey",             line:"阴天，先给自己泡一杯热的。"},
-  plum:   {k:"梅", en:"Plum", pal:{ink:"#5a5258", acc:"#c08480", ah:.02}, f:[0.45,0.5], z:1.1,    id:"photo-1769919296628-48171b2925e7", u:"white-plum-blossoms-against-a-clear-blue-sky-L6_DI-LRSR8", by:"kuangkuang xia",        line:"梅花在最冷的时候开。"},
-  sakura: {k:"樱", en:"Sakura", pal:{ink:"#626a7a", acc:"#d39aa2", ah:.95}, f:[0.45,0.25], z:1,  id:"photo-1614766057193-b407080e2cdb", u:"pink-cherry-blossom-tree-under-blue-sky-RlxP6WGmfP0", by:"MAK",                   line:"春天会来，好岗位也会。"},
-  lotus:  {k:"荷", en:"Lotus", pal:{ink:"#4f604f", acc:"#cc8a9c", ah:.92}, f:[0.45,0.42], z:1,   id:"photo-1544165118-ed65c4473a1b", u:"close-up-photography-of-pink-petaled-flower-2PX8L5zPLwc",   by:"michael joiner",        line:"夏天的事，慢慢开。"},
-  maple:  {k:"枫", en:"Maple", pal:{ink:"#645a55", acc:"#bf6049", ah:.03}, f:[0.45,0.5], z:1,   id:"photo-1623039925595-bb30257f6717", u:"red-maple-leaf-in-close-up-photography-rydTSO7xB5A", by:"Cole Keister",          line:"秋天适合收获，也适合重新出发。"},
-  lantern:{k:"灯", en:"Lantern", pal:{ink:"#4e535d", acc:"#c65a3e", ah:.04}, f:[0.62,0.45], z:1, id:"photo-1556658058-d1efaede40ed",   by:"Kit Suman",             line:"新年好，灯都亮了。"},
-  pine:   {k:"松", en:"Pine", pal:{ink:"#3c4843"}, f:[0.52,0.42], z:1.2,    id:"photo-1643450548656-63d89ad8840f", u:"a-lone-pine-tree-in-a-snowy-field-QdYy-EcUTjA", by:"iuliu illes",           line:"雪里的松树，最耐冷。"}
-};
-const themeOf = d => {
-  const f = festOf(d), c = wxOf(d).code, m = d.getMonth(), md = m*100 + d.getDate();
-  if (f.cny) return "lantern";
-  if (f.xmas) return "pine";
-  if (c >= 71 && c <= 77 || c === 85 || c === 86) return "snow";
-  if (c >= 51 && c <= 67 || c >= 80 && c <= 82 || c >= 95) return "rain";
-  if (c === 45 || c === 48) return "mist";
-  if (md >= 115 && md < 220) return "plum";
-  if (md >= 220 && md < 401) return "sakura";
-  if (m >= 4 && m <= 7) return "lotus";
-  if (m >= 8 && m <= 10) return "maple";
-  return c <= 1 ? "sun" : "tea";
-};
-/* photos are hot-linked from the Unsplash CDN, as Unsplash asks; a 480px copy is enough for the print */
-const PHOTO = id => `https://images.unsplash.com/${id}?w=480&q=60&fm=jpg`;
-const imgs = {};
-const photo = key => imgs[key] || (imgs[key] = new Promise(ok => { const im = new Image(); im.crossOrigin = "anonymous"; im.decoding = "async";
-  const t = setTimeout(() => ok(null), 5000); im.onload = () => { clearTimeout(t); ok(im); }; im.onerror = () => { clearTimeout(t); ok(null); }; im.src = PHOTO(THEMES[key].id); }));
-const cvs = [document.getElementById("bgA"), document.getElementById("bgB")];
-let front = 0, ticket = 0, shown = null;
-const caption = (d, key, printed) => {
-  const t = THEMES[key], w = wxOf(d), bl = document.getElementById("blurb");
-  document.getElementById("kanji").textContent = t.k;
-  const wd = document.getElementById("word"); wd.textContent = t.en; wd.style.setProperty("--wfit", (30 / (t.en.length * .5)).toFixed(1) + "vw");
-  bl.textContent = `${t.k} · ${t.en}\n北京今天${wxName(w.code)}，${deg(w.tmin)} / ${deg(w.tmax)}${w.real ? "" : "（示意）"}。\n${t.line}\n\n`;
-  if (printed) { const a = document.createElement("a"); a.href = t.u ? `https://unsplash.com/photos/${t.u}` : `https://images.unsplash.com/${t.id}`; a.textContent = `照片 ${t.by} · Unsplash`; a.style.whiteSpace = "nowrap"; a.rel = "noopener"; bl.appendChild(a); }
-  else bl.appendChild(document.createTextNode("照片没加载上，先看一幅生成的北京。"));
-};
-const drawDay = async (cv, d) => {
-  const key = themeOf(d), r = rng(seedOf(d)), im = await photo(key);
-  /* wide screens: the calendar sits in the middle, so the photo's subject goes to the lower left, where nothing covers it */
-  const t = THEMES[key], wide = innerWidth / innerHeight > 1.15;
-  const opt = wide ? {pal: t.pal, seed: seedOf(d) % 97 + 1, zoom: t.z, focusX: t.f[0], placeX: .17 + r() * .07, focusY: t.f[1], placeY: .62 + r() * .08, dark: isDark()}
-                   : {pal: t.pal, seed: seedOf(d) % 97 + 1, anchorX: .35 + r() * .3, anchorY: .4 + r() * .2, dark: isDark()};
-  const res = im && PRINT.draw(cv, im, opt);
-  const root = document.documentElement.style;
-  if (res) { root.setProperty("--print", res.paper); if (res.word) root.setProperty("--wordc", res.word); else root.removeProperty("--wordc"); if (opt.dark) root.removeProperty("--tink"); else root.setProperty("--tink", res.ink); }
-  else { drawScape(cv, d); root.setProperty("--print", isDark() ? "#151a24" : "#eef0ee"); root.removeProperty("--wordc"); root.removeProperty("--tink"); }
-  return {key, printed: !!res};
-};
-const applyTheme = async d => {
-  const my = ++ticket, back = 1 - front;
-  caption(d, themeOf(d), shown !== false);
-  const res = await drawDay(cvs[back], d);
-  if (my !== ticket) return;
-  shown = res.printed; caption(d, res.key, res.printed);
-  cvs[back].style.opacity = 1; cvs[front].style.opacity = 0; front = back;
+const units = t => t.split("|").map(u => `<span class="nb">${u}</span>`).join("");
+let factKey = "";
+const applyTheme = d => {
+  const f = factOf(d), key = f.tag + f.lead, box = document.getElementById("fact");
+  document.documentElement.style.setProperty("--tint", f.tint && !isDark() ? f.tint : "");
+  if (key === factKey) return;
+  factKey = key; box.classList.add("swap");
+  setTimeout(() => {
+    document.getElementById("factFig").innerHTML = f.fig();
+    document.getElementById("factTxt").innerHTML = `<p class="fx-tag">${f.tag}</p>${f.pre ? `<p class="fx-pre">${f.pre}</p>` : ""}<p class="fx-num">${f.num}</p>${f.bar || ""}<p class="fx-lead">${units(f.lead)}</p><p class="fx-more">${units(f.more)}</p><p class="fx-src">出处 <a href="${f.href}" rel="noopener">${f.src}</a></p>`;
+    box.classList.remove("swap");
+  }, factKey && box.dataset.ready ? 260 : 0);
+  box.dataset.ready = 1;
 };
 
 /* ---------- calendar pages ---------- */
@@ -553,7 +542,6 @@ tearBtn.addEventListener("click", tear);
 todayBtn.addEventListener("click", goToday);
 render(); paint();
 matchMedia("(prefers-color-scheme: dark)").addEventListener("change", paint);
-let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(paint, 200); });
 
 /* real Beijing weather for the last week; the page works without it */
 const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 4000);
